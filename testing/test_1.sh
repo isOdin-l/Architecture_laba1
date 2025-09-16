@@ -19,7 +19,7 @@ done
 echo "INFO: $i data files has created"
 
 #FOR TESTING
-tar -czf ../backup_test/"$TIME_CREATE".tar.gz -C ../log_test bigfile_1.bin
+tar -czf ../backup_test/"$BCKP_ARCH_NAME" -C ../log_test bigfile_1.bin
 rm ../log_test/bigfile_1.bin
 #mv ../log/bigfile_2.bin ../log/bigfile_22.bin #TEST
 #FOR TESTING
