@@ -30,6 +30,6 @@ rm ../log_test/bigfile_2.bin
 #FOR TESTING
 
 #запуск нашего ядра тестов
-source test_core.sh
+source internal/test_core.sh
 
 echo "---------------TEST_3 END---------------"

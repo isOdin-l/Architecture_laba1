@@ -10,8 +10,8 @@ if [ ! -e "../backup_test" ]; then
 fi
 rm -rf ../log_test/* ../backup_test/*
 
-#./test_1.sh
-#./test_2.sh
-#./test_3.sh
-./test_4.sh
+#./tests/test_1.sh
+#./tests/test_2.sh
+#./tests/test_3.sh
+./tests/test_4.sh
 

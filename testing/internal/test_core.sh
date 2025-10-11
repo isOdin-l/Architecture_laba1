@@ -12,7 +12,7 @@ fi
 
 echo "===PASS===: Archive is created"
 
-source sort_LogTar.sh #сортируем файлы из log_test и архива и записываем их в массивы
+source internal/sort_LogTar.sh #сортируем файлы из log_test и архива и записываем их в массивы
 
 
 #проверка: равенство ДЛИН input и expectation LOG массивов

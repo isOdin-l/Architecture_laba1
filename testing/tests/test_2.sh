@@ -32,6 +32,6 @@ rm ../log_test/bigfile_5.bin  #TEST
 #FOR TESTING
 
 #запуск нашего тестового шаблона
-source test_core.sh
+source internal/test_core.sh
 
 echo "---------------TEST_2 END---------------"

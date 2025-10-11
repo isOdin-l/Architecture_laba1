@@ -10,13 +10,15 @@ BCKP_ARCH_NAME="$TIME_CREATE.tar.gz"
 echo "---------------TEST_1 START---------------"
 
 # Генерируем 5 одинаковых файлов по 250МБ с номерами в обратном порядке
+c=0
 for i in {5..1};do
 	dd if=/dev/zero of=../log_test/bigfile_"$i".bin bs=1M count=250 status=none
 	touch -t "$TIME_CREATE" ../log_test/bigfile_"$i".bin
 	((++TIME_CREATE))
+	((++c))
 done
 
-echo "INFO: $i data files has created"
+echo "INFO: $c data files has created"
 
 #FOR TESTING
 tar -czf ../backup_test/"$BCKP_ARCH_NAME" -C ../log_test bigfile_5.bin
@@ -25,6 +27,6 @@ rm ../log_test/bigfile_5.bin
 #FOR TESTING
 
 #запуск нашего ядра тестов
-source test_core.sh
+source internal/test_core.sh
 
 echo "---------------TEST_1 END---------------"
