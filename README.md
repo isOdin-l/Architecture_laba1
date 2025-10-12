@@ -39,11 +39,14 @@
 ./backup-logs.sh stop
 ```
 Останавливает мониторинг
+
 ### 3. `delete-log-and-backup-volumes.sh`
 Является противоположностью `initilaze-log-and-backup-volumes.sh` - удаляет папки `/LOG` и `/BACKUP` и выделенное дисковое пространство.
+
 **Аргументы**
 - `[path-to-parrent-log-dir]` - путь к родительской папке папки `/LOG`
 - `[path-to-parrent-backup-dir]` - путь к родительской папке папки `/BACKUP`
+
 **Пример:**
 ```bash
 ./delete-log-and-backup-volumes.sh /home/maksim/Desktop /home/maksim/Desktop
