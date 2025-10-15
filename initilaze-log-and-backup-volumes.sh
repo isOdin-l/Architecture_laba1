@@ -20,13 +20,13 @@ chmod 777 $CONTAINER2
 
 
 #Initilizing empty FS
-dd if=/dev/zero of=$CONTAINER1 bs=1M count=$SIZE1
-dd if=/dev/zero of=$CONTAINER2 bs=1M count=$SIZE2
+dd if=/dev/zero of=$CONTAINER1 bs=1M count=$SIZE1 > /dev/null 2>&1
+dd if=/dev/zero of=$CONTAINER2 bs=1M count=$SIZE2 > /dev/null 2>&1
 #Initilizing ext4 FS
-mkfs.ext4 -F $CONTAINER1
-mkfs.ext4 -F $CONTAINER2
+mkfs.ext4 -F $CONTAINER1 > /dev/null 2>&1
+mkfs.ext4 -F $CONTAINER2 > /dev/null 2>&1
 #Mouning
-mount $CONTAINER1 $MOUNT_DIR1
-mount $CONTAINER2 $MOUNT_DIR2
+mount $CONTAINER1 $MOUNT_DIR1 > /dev/null 2>&1
+mount $CONTAINER2 $MOUNT_DIR2 > /dev/null 2>&1
 
 

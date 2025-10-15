@@ -1,22 +1,18 @@
 #!/bin/bash
 
-
 PATH_TO_LOG_DIR=$1
 PATH_TO_BACKUP_DIR=$2
+PERCENTEGE_DIR_OCCUP=$3
+QUANTITY_FILES_AFTER_BACKUP=$4
 
-LOG_DIR_SIZE=$3
-
-
-TIME_CREATE=202509151100 # 2025.09.15 11:00 | YYYY.MM.DD HH:MM
-EXP_LOG_FILES=$(jq ".log_exp" "./jsons_logs/test_1.json")
-EXP_TAR_FILES=$(jq ".tar_exp" "./jsons_logs/test_1.json")
+TIME_CREATE=202509151100
+EXP_LOG_FILES=$(jq ".log_exp[0]" ./jsons_logs/test_1.json)
+EXP_TAR_FILES=$(jq ".tar_exp[0]" ./jsons_logs/test_1.json)
 
 
 echo "---------------TEST_1 START---------------"
 
-# Генерируем 5 одинаковых файлов по 250МБ с номерами в обратном порядке
-#FILE_SIZE=$(echo "scale=2; $LOG_DIR_SIZE / 10" | bc)
-FILE_SIZE=$((LOF_DIR_SIZE / 10))
+FILE_SIZE=5
 c=0
 for i in {10..1};do
 	dd if=/dev/zero of="$PATH_TO_LOG_DIR"/bigfile_"$i".bin bs=1M count="$FILE_SIZE" status=none
@@ -26,13 +22,10 @@ for i in {10..1};do
 	sleep 0.2
 done
 
-echo "INFO: $c data files has created"
+# echo "INFO: $c data files has created"
 
-#FOR TESTING
-#tar -czf ../backup_test/"$BCKP_ARCH_NAME" -C ../log_test bigfile_5.bin
-#rm ../log_test/bigfile_5.bin
-#mv ../log/bigfile_2.bin ../log/bigfile_22.bin #TEST
-#FOR TESTING
+../backup-logs.sh test $PATH_TO_LOG_DIR $PATH_TO_BACKUP_DIR $PERCENTEGE_DIR_OCCUP $QUANTITY_FILES_AFTER_BACKUP 0 "./jsons_logs/test_1.json"
+
 
 #запуск нашего ядра тестов
 source internal/test_core.sh

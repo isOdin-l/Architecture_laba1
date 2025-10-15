@@ -1,5 +1,4 @@
 #!/bin/bash
-#./clear.sh /home/maksim/Desktop /home/maksim/Desktop
 
 CONTAINER1="$1/../log.img"
 CONTAINER2="$2/../backup.img"

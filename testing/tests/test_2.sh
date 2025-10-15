@@ -14,22 +14,12 @@ echo "---------------TEST_2 START---------------"
 
 # Генерируем 20 одинаковых файлов по 100МБ
 for i in {1..20};do
-	dd if=/dev/zero of=../log_test/bigfile_"$i".bin bs=1M count=100 status=none
+	dd if=/dev/zero of=../log_test/bigfile_"$i".bin bs=1M count=3 status=none
 	touch -t "$TIME_CREATE" ../log_test/bigfile_"$i".bin
 	((++TIME_CREATE))
 done
 
-echo "INFO: $i data files has created"
 
-#FOR TESTING
-tar -czf ../backup_test/"$BCKP_ARCH_NAME"  -C ../log_test bigfile_1.bin bigfile_2.bin bigfile_3.bin bigfile_4.bin bigfile_5.bin 
-rm ../log_test/bigfile_1.bin  #TEST
-rm ../log_test/bigfile_2.bin  #TEST
-rm ../log_test/bigfile_3.bin  #TEST
-rm ../log_test/bigfile_4.bin  #TEST
-rm ../log_test/bigfile_5.bin  #TEST
-# ./run_program.sh
-#FOR TESTING
 
 #запуск нашего тестового шаблона
 source internal/test_core.sh
