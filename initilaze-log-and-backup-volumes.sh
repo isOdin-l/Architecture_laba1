@@ -27,3 +27,5 @@ mkfs.ext4 -F $CONTAINER2
 #Mouning
 mount $CONTAINER1 $MOUNT_DIR1
 mount $CONTAINER2 $MOUNT_DIR2
+
+
