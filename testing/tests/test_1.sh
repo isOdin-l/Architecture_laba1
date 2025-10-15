@@ -27,6 +27,7 @@ done
 ../backup-logs.sh test $PATH_TO_LOG_DIR $PATH_TO_BACKUP_DIR $PERCENTEGE_DIR_OCCUP $QUANTITY_FILES_AFTER_BACKUP 0 "./jsons_logs/test_1.json"
 
 
+
 #запуск нашего ядра тестов
 source internal/test_core.sh
 
