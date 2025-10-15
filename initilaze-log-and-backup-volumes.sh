@@ -7,6 +7,8 @@ CONTAINER2="$3/../backup.img"
 #Dirs
 MOUNT_DIR1="$1"
 MOUNT_DIR2="$3"
+mkdir $MOUNT_DIR1
+mkdir $MOUNT_DIR2
 #Sizes
 SIZE1=$2
 SIZE2=$4
@@ -16,8 +18,7 @@ touch $CONTAINER2
 chmod 777 $CONTAINER1
 chmod 777 $CONTAINER2
 
-mkdir $MOUNT_DIR1
-mkdir $MOUNT_DIR2
+
 #Initilizing empty FS
 dd if=/dev/zero of=$CONTAINER1 bs=1M count=$SIZE1
 dd if=/dev/zero of=$CONTAINER2 bs=1M count=$SIZE2
