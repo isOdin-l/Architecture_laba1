@@ -2,11 +2,11 @@
 # script.sh [path-to-create-log-dir] [size-log-dir(MB)] [path-to-create-backup-dir] [size-backup-dir(MB)] 
 # ./initilazier-log-and-backup-volumes.sh /home/maksim/Desktop/LOG 100 /home/maksim/Desktop/BACKUP 300
 #Images for disks
-CONTAINER1="$1/log.img"
-CONTAINER2="$3/backup.img"
+CONTAINER1="$1/../log.img"
+CONTAINER2="$3/../backup.img"
 #Dirs
-MOUNT_DIR1="$1/LOG"
-MOUNT_DIR2="$3/BACKUP"
+MOUNT_DIR1="$1"
+MOUNT_DIR2="$3"
 #Sizes
 SIZE1=$2
 SIZE2=$4

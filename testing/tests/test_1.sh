@@ -1,10 +1,13 @@
 #!/bin/bash
 
+
+
+
 TIME_CREATE=202509151100 # 2025.09.15 11:00 | YYYY.MM.DD HH:MM
 EXP_LOG_FILES=("bigfile_4.bin" "bigfile_3.bin" "bigfile_2.bin" "bigfile_1.bin")
 EXP_TAR_FILES=("bigfile_5.bin")
 
-BCKP_ARCH_NAME="$TIME_CREATE.tar.gz"
+BCKP_ARCH_NAME="$TIME_CREATE.tar.gz" # TODO: изменить потому что беда
 
 
 echo "---------------TEST_1 START---------------"
