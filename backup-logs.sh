@@ -12,7 +12,7 @@ start_daemon() {
     if [ -f "$PIDFILE" ]; then
         local pid=$(cat $PIDFILE)
         if kill -0 "$pid" 2>/dev/null; then
-            echo "Daemon is already started(PID: $pid)"
+            echo "Already started(PID: $pid)"
             return 1
         else
             echo "Deleting deprecated PID file"
@@ -20,7 +20,7 @@ start_daemon() {
         fi
     fi
     
-    echo "Daemong starting..."
+    echo "Starting..."
     (
         while true; do
             check
@@ -30,7 +30,7 @@ start_daemon() {
     
     local daemon_pid=$!
     echo $daemon_pid > "$PIDFILE"
-    echo "Daemon has been started with PID: $daemon_pid"
+    echo "Script has been started with PID: $daemon_pid"
 }
 
 
@@ -47,17 +47,17 @@ stop_daemon() {
             done
             if kill -0 "$pid" 2>/dev/null; then
                 kill -9 "$pid" 2>/dev/null
-                echo "Демон принудительно остановлен"
+                echo "Scripts is stopped incorrect"
             else
-                echo "Демон корректно остановлен"
+                echo "Scripts is stopped correct"
             fi
             rm -f "$PIDFILE"
         else
-            echo "Процесс с PID $pid не существует, удаляем PID файл"
+            echo "There is no process with pid = $pid, deleate PID file"
             rm -f "$PIDFILE"
         fi
     else
-        echo "Демон не запущен (PID файл не найден)"
+        echo "Script is not started, there is no PID file"
     fi
 }
 
@@ -109,6 +109,15 @@ test(){
         fi
     fi
 }
+
+# Tests: sudo ./run_tests.sh ~/Desktop/tests/LOG 100 ~/Desktop/tests/BACKUP 300
+
+# Folders creating: sudo ./initilaze-log-and-backup-volumes.sh /home/maksim/Desktop/LOG 100 /home/maksim/Desktop/BACKUP 300
+# Start script: sudo ./backup-logs.sh start /home/maksim/Desktop/LOG /home/maksim/Desktop/BACKUP 50 3 1
+# Create logs: sudo ./logger.sh /home/maksim/Desktop/LOG
+# Stop script: ./backup-logs.sh stop
+
+# up zip tar -tzvf
 
 case "$1" in
     start)
