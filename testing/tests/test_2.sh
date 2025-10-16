@@ -1,27 +1,26 @@
 #!/bin/bash
+TEST_ID=2
+PATH_TO_LOG_DIR=$1
+PATH_TO_BACKUP_DIR=$2
+PERCENTEGE_DIR_OCCUP=$3
+QUANTITY_FILES_AFTER_BACKUP=$4
 
-TIME_CREATE=202509151200 # 2025.09.15 12:00 | YYYY.MM.DD HH:MM
-EXP_LOG_FILES=("bigfile_6.bin" "bigfile_7.bin" "bigfile_8.bin" "bigfile_9.bin" "bigfile_10.bin" "bigfile_11.bin"
-"bigfile_12.bin" "bigfile_13.bin" "bigfile_14.bin" "bigfile_15.bin" "bigfile_16.bin" "bigfile_17.bin"
-"bigfile_18.bin" "bigfile_19.bin" "bigfile_20.bin")
-
-EXP_TAR_FILES=("bigfile_1.bin" "bigfile_2.bin" "bigfile_3.bin" "bigfile_4.bin" "bigfile_5.bin")
-
-BCKP_ARCH_NAME="$TIME_CREATE.tar.gz"
+TIME_CREATE=202509151200
 
 
 echo "---------------TEST_2 START---------------"
 
-# Генерируем 20 одинаковых файлов по 100МБ
-for i in {1..20};do
-	dd if=/dev/zero of=../log_test/bigfile_"$i".bin bs=1M count=3 status=none
-	touch -t "$TIME_CREATE" ../log_test/bigfile_"$i".bin
+for i in {1..10};do
+	dd if=/dev/zero of="$PATH_TO_LOG_DIR"/bigfile_"$i".bin bs=1M count=1 status=none
+	touch -t "$TIME_CREATE" "$PATH_TO_LOG_DIR"/bigfile_"$i".bin
 	((++TIME_CREATE))
+	sleep 0.2
 done
 
-
+../backup-logs.sh test $PATH_TO_LOG_DIR $PATH_TO_BACKUP_DIR $PERCENTEGE_DIR_OCCUP $QUANTITY_FILES_AFTER_BACKUP 0 "./jsons_logs/test_2.json"
 
 #запуск нашего тестового шаблона
+
 source internal/test_core.sh
 
 echo "---------------TEST_2 END---------------"

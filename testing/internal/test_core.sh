@@ -1,8 +1,11 @@
 #!/bin/bash
 
 # массивы входных данных
-IN_LOG_FILES=$(jq ".log_real" "./jsons_logs/test_1.json")
-IN_TAR_FILES=$(jq ".tar_real" "./jsons_logs/test_1.json")
+EXP_LOG_FILES=$(jq ".log_exp[0]" ./jsons_logs/test_$TEST_ID.json)
+EXP_TAR_FILES=$(jq ".tar_exp[0]" ./jsons_logs/test_$TEST_ID.json)
+
+IN_LOG_FILES=$(jq ".log_real" "./jsons_logs/test_$TEST_ID.json")
+IN_TAR_FILES=$(jq ".tar_real" "./jsons_logs/test_$TEST_ID.json")
 
 echo "===PASS===: Archive is created"
 

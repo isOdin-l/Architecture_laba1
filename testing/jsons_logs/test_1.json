@@ -1,34 +1,10 @@
 {
   "log_exp": [
-    [
-      "bigfile_3.bin",
-      "bigfile_2.bin",
-      "bigfile_1.bin"
-    ]
+    []
   ],
   "tar_exp": [
-    [
-      "bigfile_10.bin",
-      "bigfile_9.bin",
-      "bigfile_8.bin",
-      "bigfile_7.bin",
-      "bigfile_6.bin",
-      "bigfile_5.bin",
-      "bigfile_4.bin"
-    ]
+    []
   ],
-  "log_real": [
-    "bigfile_3.bin",
-    "bigfile_2.bin",
-    "bigfile_1.bin"
-  ],
-  "tar_real": [
-    "bigfile_10.bin",
-    "bigfile_9.bin",
-    "bigfile_8.bin",
-    "bigfile_7.bin",
-    "bigfile_6.bin",
-    "bigfile_5.bin",
-    "bigfile_4.bin"
-  ]
+  "log_real": [],
+  "tar_real": []
 }
