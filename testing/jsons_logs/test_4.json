@@ -3,8 +3,50 @@
     []
   ],
   "tar_exp": [
-    []
+    [
+      "bigfile_1.bin",
+      "bigfile_2.bin",
+      "bigfile_3.bin",
+      "bigfile_4.bin",
+      "bigfile_5.bin",
+      "bigfile_6.bin",
+      "bigfile_7.bin",
+      "bigfile_8.bin",
+      "bigfile_9.bin",
+      "bigfile_10.bin",
+      "bigfile_501.bin",
+      "bigfile_502.bin",
+      "bigfile_503.bin",
+      "bigfile_504.bin",
+      "bigfile_505.bin",
+      "bigfile_506.bin",
+      "bigfile_507.bin",
+      "bigfile_508.bin",
+      "bigfile_509.bin",
+      "bigfile_510.bin"
+    ]
   ],
   "log_real": [],
-  "tar_real": []
+  "tar_real": [
+    "bigfile_1.bin",
+    "bigfile_2.bin",
+    "bigfile_3.bin",
+    "bigfile_4.bin",
+    "bigfile_5.bin",
+    "bigfile_6.bin",
+    "bigfile_7.bin",
+    "bigfile_8.bin",
+    "bigfile_9.bin",
+    "bigfile_10.bin",
+    "bigfile_501.bin",
+    "bigfile_502.bin",
+    "bigfile_503.bin",
+    "bigfile_504.bin",
+    "bigfile_505.bin",
+    "bigfile_506.bin",
+    "bigfile_507.bin",
+    "bigfile_508.bin",
+    "bigfile_509.bin",
+    "bigfile_510.bin"
+  ]
 }

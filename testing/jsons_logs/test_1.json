@@ -1,10 +1,28 @@
 {
   "log_exp": [
-    []
+    [
+      "bigfile_6.bin",
+      "bigfile_7.bin"
+    ]
   ],
   "tar_exp": [
-    []
+    [
+      "bigfile_1.bin",
+      "bigfile_2.bin",
+      "bigfile_3.bin",
+      "bigfile_4.bin",
+      "bigfile_5.bin"
+    ]
   ],
-  "log_real": [],
-  "tar_real": []
+  "log_real": [
+    "bigfile_6.bin",
+    "bigfile_7.bin"
+  ],
+  "tar_real": [
+    "bigfile_1.bin",
+    "bigfile_2.bin",
+    "bigfile_3.bin",
+    "bigfile_4.bin",
+    "bigfile_5.bin"
+  ]
 }
